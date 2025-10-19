@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Formatura IF Goiano 2025</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-wrapper">
+            <!-- Header -->
+            <div class="form-header">
+                <a href="index.html" class="back-link">
+                    <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    Voltar
+                </a>
+                <div class="form-title-section">
+                    <svg class="icon-medium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                    <div>
+                        <h1 class="form-title">Cadastro para Formatura</h1>
+                        <p class="form-subtitle">IF Goiano Campus Urutaí 2025</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form id="cadastroForm" class="card form-card">
+                <!-- Pergunta: É convidado? -->
+                <div class="form-group">
+                    <label class="form-label-large">Você é um convidado?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="isConvidado" value="true" required>
+                            <span>Sim, sou convidado</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="isConvidado" value="false" required>
+                            <span>Não, sou formando</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Nome -->
+                <div id="nomeGroup" class="form-group" style="display: none;">
+                    <label for="nome" class="form-label">Nome completo *</label>
+                    <input type="text" id="nome" class="form-input" placeholder="Digite seu nome completo" required>
+                </div>
+
+                <!-- Campo para convidados selecionarem o formando -->
+                <div id="convidadoFields" style="display: none;">
+                    <div class="form-group">
+                        <label for="searchFormando" class="form-label">Sou convidado do aluno: *</label>
+                        <input 
+                            type="text" 
+                            id="searchFormando" 
+                            class="form-input" 
+                            placeholder="Digite o nome do aluno para buscar..."
+                            autocomplete="off"
+                        >
+                        <input type="hidden" id="convidadoPor" required>
+                        
+                        <!-- Lista de sugestões -->
+                        <div id="formandosList" class="formandos-dropdown" style="display: none;"></div>
+                        
+                        <!-- Formando selecionado -->
+                        <div id="selectedFormando" class="selected-formando" style="display: none;">
+                            <div class="selected-formando-info">
+                                <span id="selectedFormandoNome"></span>
+                                <span id="selectedFormandoCurso" class="selected-formando-curso"></span>
+                            </div>
+                            <button type="button" id="clearFormando" class="clear-formando-btn">
+                                <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 6L6 18M6 6l12 12"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campos para formandos -->
+                <div id="formandoFields" style="display: none;">
+                    <div class="form-group">
+                        <label for="curso" class="form-label">Curso *</label>
+                        <select id="curso" class="form-select">
+                            <option value="">Selecione seu curso</option>
+                            <option value="agropecuaria">Agropecuária</option>
+                            <option value="informatica">Informática</option>
+                            <option value="biotecnologia">Biotecnologia</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serie" class="form-label">Série *</label>
+                        <input type="text" id="serie" class="form-input" placeholder="Ex: 3º ano">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn" class="btn-primary" style="display: none;">
+                    Confirmar Cadastro
+                </button>
+
+                <!-- Loading/Error Messages -->
+                <div id="message" class="message" style="display: none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="cadastro.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste do Sistema - Formatura IF Goiano</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .teste-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .teste-item {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .teste-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .status-ok {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status-erro {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .teste-detalhes {
+            font-size: 14px;
+            color: #6b7280;
+            margin-top: 8px;
+        }
+        pre {
+            background: #f3f4f6;
+            padding: 12px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="teste-container">
+        <h1 style="color: #1f2937; margin-bottom: 8px;">Teste do Sistema</h1>
+        <p style="color: #6b7280; margin-bottom: 24px;">Verificando configuração do banco de dados e sistema</p>
+        
+        <button onclick="executarTestes()" class="btn-primary" style="margin-bottom: 20px;">
+            Executar Testes
+        </button>
+        
+        <div id="resultados"></div>
+    </div>
+
+    <script>
+        async function executarTestes() {
+            const resultadosDiv = document.getElementById('resultados');
+            resultadosDiv.innerHTML = '<p>Executando testes...</p>';
+            
+            try {
+                const response = await fetch('teste-sistema.php');
+                const data = await response.json();
+                
+                let html = '';
+                
+                for (const [nome, resultado] of Object.entries(data.testes)) {
+                    const status = resultado.status || 'OK';
+                    const statusClass = status === 'OK' ? 'status-ok' : 'status-erro';
+                    
+                    html += `
+                        <div class="teste-item">
+                            <div>
+                                <strong>${nome.toUpperCase()}</strong>
+                                <span class="teste-status ${statusClass}">${status}</span>
+                            </div>
+                            <div class="teste-detalhes">
+                                ${resultado.mensagem || ''}
+                            </div>
+                            ${resultado.colunas ? `<pre>${JSON.stringify(resultado.colunas, null, 2)}</pre>` : ''}
+                            ${resultado.colunas_faltando ? `<pre>Faltando: ${JSON.stringify(resultado.colunas_faltando, null, 2)}</pre>` : ''}
+                            ${resultado.exemplos ? `<pre>${JSON.stringify(resultado.exemplos, null, 2)}</pre>` : ''}
+                            ${resultado.total !== undefined ? `<div class="teste-detalhes">Total: ${resultado.total} | Formandos: ${resultado.formandos} | Convidados: ${resultado.convidados}</div>` : ''}
+                        </div>
+                    `;
+                }
+                
+                resultadosDiv.innerHTML = html;
+                
+            } catch (error) {
+                resultadosDiv.innerHTML = `
+                    <div class="teste-item">
+                        <span class="teste-status status-erro">ERRO</span>
+                        <div class="teste-detalhes">
+                            Erro ao executar testes: ${error.message}
+                            <br><br>
+                            Verifique se:
+                            <ul>
+                                <li>O servidor PHP está rodando (XAMPP/WAMP)</li>
+                                <li>Os arquivos estão na pasta htdocs</li>
+                                <li>O arquivo config.php está configurado corretamente</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
